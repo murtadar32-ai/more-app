@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MORE — Content Production Platform v3</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0f0f11;color:#e2e8f0;margin:0;overflow:hidden}
+#sidebar{width:240px;min-height:100vh;background:#111118;border-right:1px solid #1f2937;flex-shrink:0;position:relative}
+#main{flex:1;min-height:100vh;background:#0f0f11;overflow-y:auto;padding:28px}
+.card{background:#16161f;border:1px solid #1f2937;border-radius:12px}
+.card-h{transition:all .2s;cursor:pointer}
+.card-h:hover{border-color:#374151;transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:9999px;font-size:11px;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;outline:none;transition:all .15s}
+.btn-p{background:linear-gradient(135deg,#c044f0,#a527cc);color:#fff}
+.btn-p:hover{background:linear-gradient(135deg,#d875fa,#c044f0);box-shadow:0 4px 15px rgba(192,68,240,.4)}
+.btn-s{background:#1f2937;color:#d1d5db;border:1px solid #374151}
+.btn-s:hover{background:#2d3748}
+.btn-ok{background:linear-gradient(135deg,#16a34a,#15803d);color:#fff}
+.btn-dk{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-g{background:transparent;color:#9ca3af}
+.btn-g:hover{background:#1f2937;color:#e2e8f0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s;color:#6b7280;font-size:13px;font-weight:500}
+.nav-item:hover{background:#1a1a2e;color:#e2e8f0}
+.nav-item.active{background:rgba(192,68,240,.15);color:#d875fa;border-left:2px solid #c044f0;margin-left:-2px}
+.inp{width:100%;background:#1a1a2e;border:1px solid #2d3748;border-radius:8px;padding:10px 14px;color:#e2e8f0;font-size:13px;outline:none;font-family:inherit}
+.inp:focus{border-color:#c044f0}
+textarea.inp{resize:vertical;min-height:90px}
+.stat{background:#16161f;border:1px solid #1f2937;border-radius:12px;padding:20px}
+.prog{height:6px;background:#1f2937;border-radius:9999px;overflow:hidden}
+.prog-f{height:100%;border-radius:9999px;background:linear-gradient(90deg,#c044f0,#d875fa)}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#1a1a2e}::-webkit-scrollbar-thumb{background:#374151;border-radius:3px}
+#toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 18px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:sli .3s ease;max-width:320px}
+.ts{background:#14532d;color:#4ade80;border:1px solid #166534}
+.te{background:#450a0a;color:#f87171;border:1px solid #7f1d1d}
+.ti{background:#1e3a5f;color:#60a5fa;border:1px solid #1d4ed8}
+@keyframes sli{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+</style>
+</head>
+<body>
+<div id="toasts"></div>
+
+<!-- LOGIN -->
+<div id="login" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+  <div style="width:100%;max-width:420px;padding:20px;">
+    <div style="text-align:center;margin-bottom:32px;">
+      <img src="logo-more.svg" alt="MORE" style="height:60px;width:auto;margin:0 auto 10px;display:block;filter:brightness(1.2);" />
+      <div style="color:#6b7280;font-size:14px;">Content Production Platform • v3</div>
+    </div>
+    <div class="card" style="padding:28px;">
+      <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:18px;">اختر الحساب التجريبي</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('admin','Admin User')">👑 Admin</button>
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('content_writer','Sarah Chen')">✍️ Content Writer</button>
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('graphic_designer','Layla Ahmed')">🎨 Graphic Designer</button>
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('client','Emma Johnson')">🤝 Client</button>
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('photographer','Mike Rodriguez')">📷 Photographer</button>
+        <button class="btn btn-s" style="justify-content:flex-start;" onclick="login('production_manager','Alex Thompson')">📋 Prod. Manager</button>
+      </div>
+      <button class="btn btn-p" style="width:100%;" onclick="login('admin','Admin User')">
+        دخول كـ Admin →
+      </button>
+    </div>
+    <p style="text-align:center;font-size:11px;color:#4b5563;margin-top:14px;">
+      Preview — Phase 1 + 2 (Scripts) + 3 (Designs / Schedule / Files / Telegram)
+    </p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;flex;height:100vh;">
+  <div id="sidebar">
+    <div style="padding:18px 16px;border-bottom:1px solid #1f2937;">
+      <img src="logo-more.svg" alt="MORE" style="height:36px;width:auto;display:block;filter:brightness(1.15);" />
+      <div style="font-size:10px;color:#4b5563;margin-top:4px;">Content Production Platform</div>
+    </div>
+    <div style="padding:12px 14px;border-bottom:1px solid #1f2937;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div id="sav" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#c044f0,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;"></div>
+        <div><div id="sname" style="font-size:13px;font-weight:600;color:#f1f5f9;"></div><div id="srole" style="font-size:11px;color:#6b7280;"></div></div>
+      </div>
+    </div>
+    <div style="padding:8px;" id="nav"></div>
+    <div style="padding:8px;border-top:1px solid #1f2937;position:absolute;bottom:0;width:100%;">
+      <div class="nav-item" onclick="logout()">🚪 Sign Out</div>
+    </div>
+  </div>
+  <div id="main"></div>
+</div>
+
+<script>
+// ── State ──
+const S = { user:null, page:'dashboard', params:{} };
+
+const ROLES = {
+  admin:'Administrator', content_writer:'Content Writer', graphic_designer:'Graphic Designer',
+  photographer:'Photographer', production_manager:'Production Manager',
+  director:'Director', marketing_manager:'Marketing Manager', client:'Client', video_editor:'Video Editor'
+};
+const ROLE_COLORS = {
+  admin:'#f59e0b', content_writer:'#60a5fa', graphic_designer:'#c084fc',
+  photographer:'#34d399', production_manager:'#fb923c', client:'#22d3ee',
+  director:'#f87171', marketing_manager:'#a78bfa', video_editor:'#f472b6'
+};
+
+// ── Mock Data ──
+const PROJECTS = [
+  { id:1, name:'Nike Summer Campaign', client:'Nike', status:'design_review', deadline:'2026-04-30',
+    scripts:[
+      {id:1,num:1,title:'Script 1 — The Run',status:'approved',content:'Open on city street at dawn. Runner laces up Nike Air Max. Voiceover: "Every morning is a fresh start." Explodes into motion through urban landscape. Final shot: shoes on rooftop.'},
+      {id:2,num:2,title:'Script 2 — The Game',status:'rejected',content:'Basketball court. Silence. One player, alone. Dribble. Shoot. Miss. Reset.',feedback:'The basketball scene needs more energy. Please add crowd noise and faster cuts.'},
+      {id:3,num:3,title:'Script 3 — Team Spirit',status:'approved',content:'Group of diverse athletes training together. Montage of effort and perseverance. Nike Swoosh. Just Do It.'},
+    ],
+    designs:[
+      {id:1,num:1,title:'Hero Banner',status:'submitted',url:'https://figma.com/design/nike-hero-banner',creator:'Layla Ahmed'},
+      {id:2,num:2,title:'Product Cards',status:'approved',url:'https://figma.com/design/nike-cards',creator:'Layla Ahmed'},
+    ],
+    schedule:{date:'2026-04-20',time:'10:00',loc:'Studio A, Dubai'},
+    files:[
+      {num:1,title:'4K Footage',url:'https://drive.google.com/file/d/abc',by:'Mike Rodriguez'},
+      {num:2,title:'B-Roll Shots',url:'https://drive.google.com/file/d/xyz',by:'Mike Rodriguez'},
+    ]
+  },
+  { id:2, name:'Apple Vision Pro Launch', client:'Apple', status:'filming', deadline:'2026-05-15',
+    scripts:[
+      {id:4,num:1,title:'Script 1 — Simplicity',status:'approved',content:'A hand reaches for the device. Calm music. Clean white background. The future, redefined.'},
+      {id:5,num:2,title:'Script 2 — Discovery',status:'approved',content:'User immersed in spatial computing. Eyes light up with wonder. Infinite possibility.'},
+    ],
+    designs:[
+      {id:3,num:1,title:'Launch Poster',status:'approved',url:'https://figma.com/design/apple-poster',creator:'Layla Ahmed'},
+      {id:4,num:2,title:'Social Graphics',status:'approved',url:'https://figma.com/design/apple-social',creator:'Layla Ahmed'},
+    ],
+    schedule:{date:'2026-05-10',time:'09:00',loc:'Apple Store, Riyadh'},
+    files:[]
+  },
+  { id:3, name:'Adidas Marathon Series', client:'Adidas', status:'script_writing', deadline:'2026-06-01',
+    scripts:[
+      {id:6,num:1,title:'Script 1',status:'draft',content:'',feedback:''},
+      {id:7,num:2,title:'Script 2',status:'draft',content:'',feedback:''},
+    ],
+    designs:[
+      {id:5,num:1,title:'Design 1',status:'draft',url:'',creator:'Layla Ahmed'},
+      {id:6,num:2,title:'Design 2',status:'draft',url:'',creator:'Layla Ahmed'},
+    ],
+    schedule:null,
+    files:[]
+  },
+];
+
+// ── Helpers ──
+function toast(msg,t='i'){
+  const c=document.getElementById('toasts');
+  const d=document.createElement('div');
+  d.className=`toast t${t}`;d.textContent=msg;c.appendChild(d);
+  setTimeout(()=>d.remove(),3000);
+}
+
+function bdg(s){
+  const m={
+    draft:['#1f2937','#9ca3af','Draft'],submitted:['#1e3a5f','#60a5fa','Submitted'],
+    approved:['#14532d','#4ade80','Approved'],rejected:['#450a0a','#f87171','Rejected'],
+    script_writing:['#1f2937','#9ca3af','Script Writing'],client_review:['#1e3a5f','#60a5fa','Client Review'],
+    design_work:['#1c1917','#fb923c','Design Work'],design_review:['#1e1b4b','#a5b4fc','Design Review'],
+    filming:['#1c1917','#fb923c','Filming'],editing:['#2e1065','#c084fc','Editing'],
+    delivered:['#14532d','#4ade80','Delivered'],
+  };
+  const[bg,col,lbl]=m[s]||['#1f2937','#9ca3af',s];
+  return`<span class="badge" style="background:${bg};color:${col};">${lbl}</span>`;
+}
+
+function av(nm,sz=32){
+  return`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:linear-gradient(135deg,#c044f0,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:${Math.round(sz*.38)}px;font-weight:700;color:#fff;flex-shrink:0;">${(nm||'?')[0].toUpperCase()}</div>`;
+}
+
+function go(pg,pr={}){S.page=pg;S.params=pr;render();}
+
+// ── Auth ──
+function login(role,name){
+  S.user={role,name};
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='flex';
+  document.getElementById('sav').textContent=(name[0]||'?').toUpperCase();
+  document.getElementById('sname').textContent=name;
+  document.getElementById('srole').textContent=ROLES[role]||role;
+  S.page='dashboard';render();
+  toast(`مرحباً بك ${name} 👋`,'s');
+}
+function logout(){
+  S.user=null;
+  document.getElementById('app').style.display='none';
+  document.getElementById('login').style.display='flex';
+}
+
+// ── Nav ──
+const NAVS={
+  admin:[['dashboard','🏠','Dashboard'],['projects','📁','Projects'],['design-review','🎨','Design Review'],['schedule','📅','Schedule'],['files','📎','Files'],['users','👥','Users'],['telegram','📱','Telegram'],['notifs','🔔','Notifications']],
+  content_writer:[['dashboard','🏠','Dashboard'],['writer','✍️','My Scripts'],['notifs','🔔','Notifications']],
+  graphic_designer:[['dashboard','🏠','Dashboard'],['designer','🎨','My Designs'],['files','📎','Files'],['telegram','📱','Telegram'],['notifs','🔔','Notifications']],
+  photographer:[['dashboard','🏠','Dashboard'],['schedule','📅','Schedule'],['files','📎','Files'],['notifs','🔔','Notifications']],
+  production_manager:[['dashboard','🏠','Dashboard'],['projects','📁','Projects'],['design-review','🎨','Designs'],['schedule','📅','Schedule'],['files','📎','Files'],['notifs','🔔','Notifications']],
+  client:[['dashboard','🏠','Dashboard'],['client-review','📝','Review Scripts'],['design-review','🎨','Review Designs'],['notifs','🔔','Notifications']],
+};
+
+function renderNav(){
+  const items=(NAVS[S.user.role]||NAVS.admin);
+  document.getElementById('nav').innerHTML=items.map(([id,ico,lbl])=>
+    `<div class="nav-item${S.page===id?' active':''}" onclick="go('${id}')">${ico} ${lbl}</div>`
+  ).join('');
+}
+
+// ── Render ──
+function render(){
+  renderNav();
+  const el=document.getElementById('main');
+  const fn={
+    dashboard:pgDashboard,projects:pgProjects,project:pgProject,
+    writer:pgWriter,'script-editor':pgScriptEditor,
+    'client-review':pgClientReview,'client-scripts':pgClientScripts,
+    designer:pgDesigner,'design-editor':pgDesignEditor,
+    'design-review':pgDesignReview,'design-detail':pgDesignDetail,
+    schedule:pgSchedule,files:pgFiles,users:pgUsers,
+    telegram:pgTelegram,notifs:pgNotifs,
+  };
+  el.innerHTML=(fn[S.page]||pgDashboard)();
+}
+
+// ═══ DASHBOARD ═══
+function pgDashboard(){
+  const filming=PROJECTS.filter(p=>p.status==='filming').length;
+  const review=PROJECTS.filter(p=>['client_review','design_review'].includes(p.status)).length;
+  const writing=PROJECTS.filter(p=>p.status==='script_writing').length;
+  const rc=ROLE_COLORS[S.user.role]||'#9ca3af';
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">مرحباً، ${S.user.name} 👋</h1>
+      <div style="display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:${rc}15;border:1px solid ${rc}30;border-radius:6px;margin-top:6px;">
+        <div style="width:6px;height:6px;border-radius:50%;background:${rc};"></div>
+        <span style="font-size:12px;font-weight:500;color:${rc};">${ROLES[S.user.role]||S.user.role}</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
+      ${sc('📁','Projects',PROJECTS.length,'','#c044f0')}
+      ${sc('🎬','Filming',filming,'Active','#fb923c')}
+      ${sc('👁️','In Review',review,'Pending','#60a5fa')}
+      ${sc('✍️','Writing',writing,'Scripts needed','#fbbf24')}
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+      <div style="font-size:15px;font-weight:600;color:#f1f5f9;">Projects</div>
+      <button class="btn btn-s btn-sm" onclick="go('projects')">View All →</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">
+      ${PROJECTS.map(p=>pcard(p)).join('')}
+    </div>
+  </div>`;
+}
+function sc(ico,lbl,v,sub,c){
+  return`<div class="stat">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <span style="font-size:22px;">${ico}</span>
+      <div style="width:34px;height:34px;border-radius:9px;background:${c}20;display:flex;align-items:center;justify-content:center;">
+        <div style="width:9px;height:9px;border-radius:50%;background:${c};"></div>
+      </div>
+    </div>
+    <div style="font-size:26px;font-weight:800;color:#f1f5f9;">${v}</div>
+    <div style="font-size:13px;color:#d1d5db;margin-top:2px;">${lbl}</div>
+    <div style="font-size:11px;color:#4b5563;margin-top:1px;">${sub}</div>
+  </div>`;
+}
+function pcard(p){
+  const app=p.scripts.filter(s=>s.status==='approved').length;
+  const pct=p.scripts.length>0?Math.round(app/p.scripts.length*100):0;
+  return`<div class="card card-h" style="padding:18px;" onclick="go('project',{id:${p.id}})">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+        <div style="font-size:12px;color:#6b7280;">${p.client}</div>
+      </div>
+      ${bdg(p.status)}
+    </div>
+    <div style="font-size:11px;color:#6b7280;margin-bottom:10px;">📝 ${p.scripts.length} scripts · 🎨 ${p.designs.length} designs</div>
+    <div class="prog"><div class="prog-f" style="width:${pct}%"></div></div>
+    <div style="font-size:11px;color:#6b7280;margin-top:5px;">${pct}% scripts approved · Due ${p.deadline}</div>
+  </div>`;
+}
+
+// ═══ PROJECTS ═══
+function pgProjects(){
+  return`<div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">All Projects</h1>
+      <button class="btn btn-p btn-sm" onclick="toast('Add Project — live server only','i')">+ New Project</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${PROJECTS.map(p=>`
+      <div class="card card-h" style="padding:20px;" onclick="go('project',{id:${p.id}})">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:rgba(192,68,240,.15);display:flex;align-items:center;justify-content:center;font-size:18px;">📁</div>
+            <div>
+              <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+              <div style="font-size:12px;color:#6b7280;">Client: ${p.client} · Due: ${p.deadline}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">${bdg(p.status)}<span style="color:#6b7280;">›</span></div>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══ PROJECT DETAIL ═══
+function pgProject(){
+  const p=PROJECTS.find(x=>x.id===S.params.id)||PROJECTS[0];
+  const tab=S.params.tab||'Scripts';
+  const tabs=['Scripts','Designs','Schedule','Files'];
+  return`<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="btn btn-g btn-sm" onclick="go('projects')">← Back</button>
+      <div><h1 style="font-size:20px;font-weight:700;color:#f1f5f9;">${p.name}</h1>
+      <div style="font-size:12px;color:#6b7280;">${p.client} · Due ${p.deadline}</div></div>
+      <div style="margin-left:auto;">${bdg(p.status)}</div>
+    </div>
+    <div style="display:flex;gap:2px;border-bottom:1px solid #1f2937;margin-bottom:20px;">
+      ${tabs.map(t=>`<button onclick="go('project',{id:${p.id},tab:'${t}'})"
+        style="padding:8px 18px;font-size:13px;font-weight:600;background:none;border:none;cursor:pointer;
+          border-bottom:2px solid ${t===tab?'#c044f0':'transparent'};color:${t===tab?'#c044f0':'#6b7280'};margin-bottom:-1px;">${t}</button>`).join('')}
+    </div>
+    ${tab==='Scripts' ?`<div style="display:flex;flex-direction:column;gap:14px;">${p.scripts.map(s=>`
+      <div class="card" style="padding:18px;border-color:${s.status==='rejected'?'#ef444433':s.status==='approved'?'#22c55e33':'#1f2937'};">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="font-size:14px;font-weight:600;color:#f1f5f9;">Script ${s.num}: ${s.title}</div>${bdg(s.status)}
+        </div>
+        <div style="font-size:13px;color:#9ca3af;line-height:1.6;">${s.content||'<em style="color:#4b5563">Draft — no content yet</em>'}</div>
+        ${s.feedback?`<div style="margin-top:10px;padding:10px;background:rgba(239,68,68,.08);border-radius:8px;font-size:12px;color:#fca5a5;"><b>Feedback:</b> ${s.feedback}</div>`:''}
+      </div>`).join('')}</div>`:''}
+    ${tab==='Designs'?`<div style="display:flex;flex-direction:column;gap:14px;">${p.designs.map(d=>`
+      <div class="card" style="padding:18px;border-color:${d.status==='approved'?'#22c55e33':d.status==='submitted'?'#818cf833':'#1f2937'};">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="font-size:14px;font-weight:600;color:#f1f5f9;">Design ${d.num}: ${d.title}</div>${bdg(d.status)}
+        </div>
+        ${d.url?`<a href="${d.url}" target="_blank" style="font-size:12px;color:#c044f0;">🔗 View Design File</a>`:'<span style="font-size:12px;color:#4b5563;">No link yet</span>'}
+      </div>`).join('')}</div>`:''}
+    ${tab==='Schedule'?p.schedule?`<div class="card" style="padding:24px;max-width:480px;">
+      <div style="font-size:11px;color:#4ade80;font-weight:700;margin-bottom:8px;letter-spacing:.05em;">SHOOT DATE</div>
+      <div style="font-size:28px;font-weight:800;color:#f1f5f9;">${p.schedule.date}</div>
+      <div style="font-size:14px;color:#9ca3af;margin-top:4px;">🕐 ${p.schedule.time} · 📍 ${p.schedule.loc}</div>
+    </div>`:'<div style="text-align:center;padding:40px;color:#6b7280;">لا يوجد موعد تصوير</div>'
+    :''}
+    ${tab==='Files'?p.files.length?`<div style="display:flex;flex-direction:column;gap:10px;">${p.files.map(f=>`
+      <div class="card" style="padding:14px 18px;display:flex;align-items:center;gap:12px;">
+        <div style="width:24px;height:24px;background:#1f2937;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#9ca3af;">${f.num}</div>
+        <div style="flex:1;"><div style="font-size:13px;color:#f1f5f9;font-weight:500;">${f.title}</div>
+        <a href="${f.url}" target="_blank" style="font-size:11px;color:#c044f0;">${f.url}</a></div>
+        <div style="font-size:11px;color:#4b5563;">${f.by}</div>
+      </div>`).join('')}</div>`:'<div style="text-align:center;padding:40px;color:#6b7280;">لا يوجد روابط ملفات</div>':''}
+  </div>`;
+}
+
+// ═══ WRITER ═══
+function pgWriter(){
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">My Scripts</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">Content Writer</p>
+    </div>
+    ${PROJECTS.some(p=>p.scripts.some(s=>s.status==='rejected'))?`
+    <div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:13px 16px;margin-bottom:20px;font-size:13px;color:#f87171;">
+      ⚠️ لديك سكريبتات مرفوضة تحتاج مراجعة
+    </div>`:''}
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      ${PROJECTS.map(p=>{
+        const rj=p.scripts.filter(s=>s.status==='rejected').length;
+        const ap=p.scripts.filter(s=>s.status==='approved').length;
+        const dr=p.scripts.filter(s=>s.status==='draft').length;
+        const col=rj>0?'#ef4444':p.status==='client_review'?'#3b82f6':'#c044f0';
+        return`<div class="card card-h" style="padding:20px;border-left:3px solid ${col};">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+            <div><div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+            <div style="font-size:12px;color:#6b7280;">${p.client}</div></div>
+            ${bdg(p.status)}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            ${dr>0?`<span class="badge" style="background:#1f2937;color:#9ca3af;">${dr} Draft</span>`:''}
+            ${rj>0?`<span class="badge" style="background:#450a0a;color:#f87171;">${rj} مرفوض</span>`:''}
+            ${ap>0?`<span class="badge" style="background:#14532d;color:#4ade80;">${ap} موافق</span>`:''}
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-s btn-sm" onclick="go('script-editor',{id:${p.id}})">✍️ تعديل السكريبتات</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function pgScriptEditor(){
+  const p=PROJECTS.find(x=>x.id===S.params.id)||PROJECTS[0];
+  const hasEditable=p.scripts.some(s=>['draft','rejected'].includes(s.status));
+  return`<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="btn btn-g btn-sm" onclick="go('writer')">← Back</button>
+      <div><h1 style="font-size:20px;font-weight:700;color:#f1f5f9;">${p.name}</h1>
+      <p style="font-size:12px;color:#6b7280;">${p.client}</p></div>
+      <div style="margin-left:auto;">${bdg(p.status)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      ${p.scripts.map(s=>{
+        const ed=['draft','rejected'].includes(s.status);
+        const bc=s.status==='rejected'?'#ef4444':s.status==='approved'?'#22c55e':s.status==='submitted'?'#3b82f6':'#1f2937';
+        return`<div class="card" style="padding:20px;border-color:${bc}33;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:28px;height:28px;border-radius:8px;background:${s.status==='rejected'?'#450a0a':'#1f2937'};
+                display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+                color:${s.status==='rejected'?'#f87171':'#9ca3af'};">${s.num}</div>
+              <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${s.title}</div>
+            </div>
+            ${bdg(s.status)}
+          </div>
+          ${s.feedback?`<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:10px;margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;color:#f87171;margin-bottom:3px;">FEEDBACK</div>
+            <div style="font-size:12px;color:#fca5a5;">${s.feedback}</div>
+          </div>`:''}
+          ${ed?`<textarea class="inp" style="font-size:13px;" placeholder="اكتب محتوى السكريبت هنا...">${s.content}</textarea>`
+              :`<div style="font-size:13px;color:#9ca3af;line-height:1.6;padding:10px;background:#1a1a2e;border-radius:8px;">${s.content||'لا يوجد محتوى'}</div>`}
+        </div>`;
+      }).join('')}
+    </div>
+    ${hasEditable?`<div style="position:sticky;bottom:20px;margin-top:20px;">
+      <div style="background:#16161f;border:1px solid #2d3748;border-radius:12px;padding:16px 20px;
+        display:flex;align-items:center;gap:12px;box-shadow:0 -4px 24px rgba(0,0,0,.5);">
+        <div style="flex:1;font-size:13px;font-weight:600;color:#f1f5f9;">جاهز للإرسال؟</div>
+        <button class="btn btn-s btn-sm" onclick="toast('تم حفظ المسودات ✓','s')">💾 حفظ</button>
+        <button class="btn btn-p btn-sm" onclick="toast('تم إرسال السكريبتات للمراجعة! تم إشعار العميل 📨','s')">📤 إرسال للمراجعة</button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+// ═══ CLIENT REVIEW ═══
+function pgClientReview(){
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">مراجعة السكريبتات</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">راجع وقبل أو ارفض السكريبتات</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      ${PROJECTS.map(p=>{
+        const pending=p.scripts.filter(s=>s.status==='submitted').length;
+        return`<div class="card card-h" style="padding:20px;" onclick="go('client-scripts',{id:${p.id}})">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+            <div><div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+            <div style="font-size:12px;color:#6b7280;">${p.client}</div></div>
+            ${bdg(p.status)}
+          </div>
+          ${pending>0?`<span class="badge" style="background:#1e3a5f;color:#60a5fa;">${pending} سكريبت بانتظار المراجعة</span>`:''}
+          <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+            <button class="btn btn-s btn-sm">مراجعة →</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function pgClientScripts(){
+  const p=PROJECTS.find(x=>x.id===S.params.id)||PROJECTS[0];
+  return`<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="btn btn-g btn-sm" onclick="go('client-review')">← رجوع</button>
+      <h1 style="font-size:20px;font-weight:700;color:#f1f5f9;">${p.name} — السكريبتات</h1>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      ${p.scripts.map(s=>`
+      <div class="card" style="padding:20px;border-color:${s.status==='submitted'?'#818cf833':s.status==='approved'?'#22c55e33':'#1f2937'};">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${s.title}</div>${bdg(s.status)}
+        </div>
+        <div style="font-size:13px;color:#9ca3af;line-height:1.6;margin-bottom:14px;">${s.content||'(لا يوجد محتوى)'}</div>
+        ${s.status==='submitted'?`
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-ok btn-sm" onclick="toast('تمت الموافقة على السكريبت ✅','s')">✅ قبول</button>
+          <button class="btn btn-dk btn-sm" onclick="toggleR('r${s.id}')">❌ رفض</button>
+        </div>
+        <div id="r${s.id}" style="display:none;margin-top:10px;">
+          <textarea id="rfb${s.id}" class="inp" placeholder="اذكر سبب الرفض..." style="min-height:70px;margin-bottom:8px;font-size:13px;"></textarea>
+          <button class="btn btn-dk btn-sm" onclick="toast('تم الرفض — سيتم إشعار الكاتب','i')">إرسال الرفض</button>
+        </div>`:''}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+function toggleR(id){const e=document.getElementById(id);if(e)e.style.display=e.style.display==='none'?'block':'none';}
+
+// ═══ DESIGNER ═══
+function pgDesigner(){
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">تصاميمي</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">Graphic Designer</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      ${PROJECTS.map(p=>{
+        const rj=p.designs.filter(d=>d.status==='rejected').length;
+        const ap=p.designs.filter(d=>d.status==='approved').length;
+        const sb=p.designs.filter(d=>d.status==='submitted').length;
+        const dr=p.designs.filter(d=>d.status==='draft').length;
+        const col=rj>0?'#ef4444':p.status==='design_review'?'#818cf8':ap===p.designs.length&&p.designs.length>0?'#22c55e':'#c044f0';
+        return`<div class="card card-h" style="padding:20px;border-left:3px solid ${col};">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+            <div><div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+            <div style="font-size:12px;color:#6b7280;">${p.client}</div></div>
+            ${bdg(p.status)}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+            ${dr>0?`<span class="badge" style="background:#1f2937;color:#9ca3af;">${dr} مسودة</span>`:''}
+            ${sb>0?`<span class="badge" style="background:#1e3a5f;color:#60a5fa;">${sb} مُرسل</span>`:''}
+            ${ap>0?`<span class="badge" style="background:#14532d;color:#4ade80;">${ap} موافق</span>`:''}
+            ${rj>0?`<span class="badge" style="background:#450a0a;color:#f87171;">${rj} مرفوض</span>`:''}
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-s btn-sm" onclick="go('design-editor',{id:${p.id}})">🎨 تعديل التصاميم</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function pgDesignEditor(){
+  const p=PROJECTS.find(x=>x.id===S.params.id)||PROJECTS[0];
+  const hasEditable=p.designs.some(d=>['draft','rejected'].includes(d.status));
+  return`<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="btn btn-g btn-sm" onclick="go('designer')">← رجوع</button>
+      <div><h1 style="font-size:20px;font-weight:700;color:#f1f5f9;">${p.name}</h1>
+      <p style="font-size:12px;color:#6b7280;">${p.client}</p></div>
+      <div style="margin-left:auto;">${bdg(p.status)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      ${p.designs.map(d=>{
+        const ed=['draft','rejected'].includes(d.status);
+        const bc=d.status==='rejected'?'#ef4444':d.status==='approved'?'#22c55e':d.status==='submitted'?'#3b82f6':'#1f2937';
+        return`<div class="card" style="padding:20px;border-color:${bc}33;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:28px;height:28px;border-radius:8px;background:#1f2937;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#9ca3af;">${d.num}</div>
+              <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${d.title}</div>
+            </div>
+            ${bdg(d.status)}
+          </div>
+          ${d.status==='rejected'&&d.feedback?`<div style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.25);border-radius:8px;padding:10px;margin-bottom:12px;">
+            <div style="font-size:10px;font-weight:700;color:#f87171;margin-bottom:2px;">FEEDBACK</div>
+            <div style="font-size:12px;color:#fca5a5;">${d.feedback||'يرجى المراجعة'}</div>
+          </div>`:''}
+          <div>
+            <label style="font-size:11px;color:#6b7280;font-weight:600;display:block;margin-bottom:5px;">🔗 رابط ملف التصميم</label>
+            ${ed?`<input class="inp" value="${d.url}" placeholder="https://figma.com/... أو Drive أو Dropbox" style="font-size:13px;"/>`
+                :d.url?`<a href="${d.url}" target="_blank" style="color:#c044f0;font-size:13px;">🔗 عرض ملف التصميم</a>`
+                :`<span style="font-size:12px;color:#4b5563;">لا يوجد رابط</span>`}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+    <button class="btn btn-s" style="margin-top:12px;width:100%;" onclick="toast('تمت إضافة حقل تصميم جديد','i')">➕ إضافة تصميم آخر</button>
+    ${hasEditable?`<div style="position:sticky;bottom:20px;margin-top:16px;">
+      <div style="background:#16161f;border:1px solid #2d3748;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 -4px 24px rgba(0,0,0,.5);">
+        <div style="flex:1;font-size:13px;font-weight:600;color:#f1f5f9;">جاهز للإرسال؟</div>
+        <button class="btn btn-s btn-sm" onclick="toast('تم حفظ المسودات ✓','s')">💾 حفظ</button>
+        <button class="btn btn-p btn-sm" onclick="toast('تم إرسال التصاميم للمراجعة! تم إشعار العميل 📨','s')">📤 إرسال للمراجعة</button>
+      </div>
+    </div>`:''}
+  </div>`;
+}
+
+// ═══ DESIGN REVIEW ═══
+function pgDesignReview(){
+  if(S.params.id) return pgDesignDetail();
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">مراجعة التصاميم</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">قبول أو رفض التصاميم المقدمة</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      ${PROJECTS.map(p=>{
+        const sb=p.designs.filter(d=>d.status==='submitted').length;
+        const ap=p.designs.filter(d=>d.status==='approved').length;
+        return`<div class="card card-h" style="padding:20px;" onclick="go('design-review',{id:${p.id}})">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px;">
+            <div><div style="font-size:14px;font-weight:600;color:#f1f5f9;">${p.name}</div>
+            <div style="font-size:12px;color:#6b7280;">${p.client}</div></div>
+            ${bdg(p.status)}
+          </div>
+          <div style="display:flex;gap:6px;margin-top:8px;">
+            ${sb>0?`<span class="badge" style="background:#1e1b4b;color:#a5b4fc;">${sb} بانتظار المراجعة</span>`:''}
+            ${ap>0?`<span class="badge" style="background:#14532d;color:#4ade80;">${ap} موافق عليها</span>`:''}
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function pgDesignDetail(){
+  const p=PROJECTS.find(x=>x.id===S.params.id)||PROJECTS[0];
+  return`<div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+      <button class="btn btn-g btn-sm" onclick="go('design-review',{})">← رجوع</button>
+      <h1 style="font-size:20px;font-weight:700;color:#f1f5f9;">${p.name} — التصاميم</h1>
+      <div style="margin-left:auto;">${bdg(p.status)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      ${p.designs.map(d=>`
+      <div class="card" style="padding:20px;border-color:${d.status==='submitted'?'#818cf833':d.status==='approved'?'#22c55e33':'#1f2937'};" id="dd${d.id}">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div>
+            <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${d.title}</div>
+            ${d.creator?`<div style="font-size:11px;color:#6b7280;">بواسطة ${d.creator}</div>`:''}
+          </div>
+          ${bdg(d.status)}
+        </div>
+        ${d.url?`<div style="background:#1a1a2e;border-radius:8px;padding:12px;margin-bottom:14px;">
+          <a href="${d.url}" target="_blank" style="color:#c044f0;font-size:13px;">🔗 ${d.url.length>50?d.url.slice(0,50)+'…':d.url}</a>
+        </div>`:''}
+        ${d.status==='submitted'?`
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-ok btn-sm" onclick="toast('✅ تمت الموافقة على التصميم!','s');document.getElementById('dd${d.id}').style.borderColor='#22c55e33'">✅ قبول</button>
+          <button class="btn btn-s btn-sm" onclick="toggleR('dp${d.id}')">❌ رفض</button>
+        </div>
+        <div id="dp${d.id}" style="display:none;margin-top:10px;">
+          <textarea class="inp" placeholder="اذكر سبب الرفض والتعديلات المطلوبة..." style="min-height:70px;margin-bottom:8px;font-size:13px;"></textarea>
+          <button class="btn btn-dk btn-sm" onclick="toast('❌ تم الرفض — تم إشعار المصمم 📱','i')">إرسال الرفض</button>
+        </div>`:`<div style="font-size:12px;color:#4b5563;">${d.status==='approved'?'✅ تمت الموافقة':d.status==='rejected'?'❌ مرفوض':'لم يُرسل بعد'}</div>`}
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══ SCHEDULE ═══
+function pgSchedule(){
+  const sel=S.params.id||1;
+  const p=PROJECTS.find(x=>x.id===sel)||PROJECTS[0];
+  const today=new Date().toISOString().split('T')[0];
+  return`<div style="max-width:640px;">
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">📅 جدول التصوير</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">تحديد مواعيد التصوير وإشعار الفريق</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+      ${PROJECTS.map(proj=>`<button class="btn btn-sm ${proj.id===sel?'btn-p':'btn-s'}" onclick="go('schedule',{id:${proj.id}})">${proj.name}</button>`).join('')}
+    </div>
+    ${p.schedule?`<div style="background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.25);border-radius:12px;padding:18px;margin-bottom:24px;">
+      <div style="font-size:11px;font-weight:700;color:#4ade80;margin-bottom:8px;letter-spacing:.05em;">موعد التصوير الحالي</div>
+      <div style="font-size:28px;font-weight:800;color:#f1f5f9;">${p.schedule.date}</div>
+      <div style="font-size:14px;color:#9ca3af;margin-top:4px;">🕐 ${p.schedule.time} &nbsp;·&nbsp; 📍 ${p.schedule.loc}</div>
+    </div>`:`<div style="background:rgba(192,68,240,.07);border:1px solid rgba(192,68,240,.2);border-radius:10px;padding:14px 18px;margin-bottom:24px;font-size:13px;color:#d875fa;">
+      📅 لم يتم تحديد موعد لمشروع ${p.name} بعد
+    </div>`}
+    <div class="card" style="padding:24px;">
+      <div style="font-size:15px;font-weight:600;color:#f1f5f9;margin-bottom:16px;">${p.schedule?'تحديث':'تحديد'} موعد التصوير</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+        <div><label style="font-size:11px;color:#6b7280;font-weight:600;display:block;margin-bottom:5px;">📅 التاريخ *</label>
+        <input type="date" class="inp" min="${today}" value="${p.schedule?.date||''}"/></div>
+        <div><label style="font-size:11px;color:#6b7280;font-weight:600;display:block;margin-bottom:5px;">🕐 الوقت</label>
+        <input type="time" class="inp" value="${p.schedule?.time||'09:00'}"/></div>
+      </div>
+      <div style="margin-bottom:14px;"><label style="font-size:11px;color:#6b7280;font-weight:600;display:block;margin-bottom:5px;">📍 الموقع</label>
+      <input type="text" class="inp" value="${p.schedule?.loc||''}" placeholder="Studio A، مكتب العميل…"/></div>
+      <div style="margin-bottom:18px;"><label style="font-size:11px;color:#6b7280;font-weight:600;display:block;margin-bottom:5px;">📝 ملاحظات</label>
+      <textarea class="inp" style="min-height:65px;" placeholder="المعدات المطلوبة، تعليمات خاصة…"></textarea></div>
+      <div style="background:rgba(192,68,240,.06);border:1px solid rgba(192,68,240,.15);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:#c084fc;">
+        📱 سيتم إرسال إشعار Telegram عربي لكل الفريق عند الحفظ
+      </div>
+      <button class="btn btn-p" style="width:100%;" onclick="toast('✅ تم حفظ موعد التصوير! تم إشعار الفريق عبر Telegram 📱','s')">
+        📅 ${p.schedule?'تحديث':'تحديد'} الموعد وإشعار الفريق
+      </button>
+    </div>
+  </div>`;
+}
+
+// ═══ FILES ═══
+function pgFiles(){
+  const sel=S.params.id||1;
+  const p=PROJECTS.find(x=>x.id===sel)||PROJECTS[0];
+  return`<div>
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">📎 ملفات المشروع</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">روابط الملفات الخام للمشاريع</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;">
+      ${PROJECTS.map(proj=>`<button class="btn btn-sm ${proj.id===sel?'btn-p':'btn-s'}" onclick="go('files',{id:${proj.id}})">${proj.name}</button>`).join('')}
+    </div>
+    ${p.files.length>0?`<div class="card" style="padding:20px;margin-bottom:20px;">
+      <div style="font-size:13px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">الروابط المحفوظة (${p.files.length})</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        ${p.files.map(f=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;background:#1a1a2e;border-radius:8px;">
+          <div style="width:24px;height:24px;background:#1f2937;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#9ca3af;">${f.num}</div>
+          <div style="flex:1;"><div style="font-size:13px;font-weight:500;color:#f1f5f9;">${f.title}</div>
+          <a href="${f.url}" target="_blank" style="font-size:11px;color:#c044f0;">${f.url}</a></div>
+          <div style="font-size:11px;color:#4b5563;">${f.by}</div>
+        </div>`).join('')}
+      </div>
+    </div>`:`<div style="text-align:center;padding:30px;color:#6b7280;border:1px dashed #374151;border-radius:12px;margin-bottom:20px;">لا يوجد روابط ملفات لـ ${p.name}</div>`}
+    <div class="card" style="padding:24px;">
+      <div style="font-size:15px;font-weight:600;color:#f1f5f9;margin-bottom:16px;">إضافة روابط ملفات</div>
+      ${[1,2,3].map(n=>`<div style="display:grid;grid-template-columns:90px 1fr;gap:10px;margin-bottom:10px;">
+        <input class="inp" placeholder="اسم الملف" style="font-size:12px;"/>
+        <input type="url" class="inp" placeholder="https://drive.google.com/… أو أي رابط" style="font-size:12px;"/>
+      </div>`).join('')}
+      <button class="btn btn-s btn-sm" style="margin-top:4px;width:100%;" onclick="toast('تمت إضافة حقل جديد','i')">➕ إضافة رابط آخر</button>
+      <button class="btn btn-p" style="width:100%;margin-top:14px;" onclick="toast('✅ تم حفظ روابط الملفات!','s')">💾 حفظ الروابط</button>
+    </div>
+  </div>`;
+}
+
+// ═══ USERS ═══
+function pgUsers(){
+  const users=[
+    {n:'Admin User',e:'admin@more.com',r:'admin'},
+    {n:'Sarah Chen',e:'sarah.writer@more.com',r:'content_writer'},
+    {n:'Layla Ahmed',e:'layla.design@more.com',r:'graphic_designer'},
+    {n:'Mike Rodriguez',e:'mike.photo@more.com',r:'photographer'},
+    {n:'Alex Thompson',e:'alex.pm@more.com',r:'production_manager'},
+    {n:'Diana Park',e:'diana.director@more.com',r:'director'},
+    {n:'Emma Johnson',e:'client1@brand.com',r:'client'},
+  ];
+  return`<div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">Team Members</h1>
+      <button class="btn btn-p btn-sm" onclick="toast('Add User — live server only','i')">+ Add User</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;">
+      ${users.map(u=>{const rc=ROLE_COLORS[u.r]||'#9ca3af';return`
+      <div class="card" style="padding:18px;display:flex;align-items:center;gap:14px;">
+        ${av(u.n,40)}
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:600;color:#f1f5f9;">${u.n}</div>
+          <div style="font-size:12px;color:#6b7280;">${u.e}</div>
+          <div style="margin-top:4px;"><span class="badge" style="background:${rc}20;color:${rc};font-size:10px;">${ROLES[u.r]||u.r}</span></div>
+        </div>
+      </div>`;}).join('')}
+    </div>
+  </div>`;
+}
+
+// ═══ TELEGRAM ═══
+function pgTelegram(){
+  return`<div style="max-width:580px;">
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">📱 Telegram Notifications</h1>
+      <p style="font-size:13px;color:#6b7280;margin-top:4px;">ربط إشعارات Telegram مع المنصة</p>
+    </div>
+    ${S.user.role==='admin'?`<div class="card" style="padding:24px;margin-bottom:20px;">
+      <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:4px;">🤖 Bot Configuration</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px;">احصل على Bot Token من <a href="https://t.me/BotFather" target="_blank" style="color:#c044f0;">@BotFather</a></p>
+      <div style="background:#1a1a2e;border-radius:8px;padding:12px;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#6b7280;"></div>
+        <span style="font-size:13px;color:#9ca3af;">لم يتم تكوين Token بعد</span>
+      </div>
+      <input type="password" class="inp" placeholder="123456789:ABCdef..." style="margin-bottom:12px;font-family:monospace;"/>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-p btn-sm" onclick="toast('✅ تم حفظ Bot Token','s')">💾 حفظ</button>
+        <button class="btn btn-s btn-sm" onclick="toast('✅ تم إرسال رسالة اختبار على Telegram','s')">📤 اختبار</button>
+      </div>
+    </div>`:''}
+    <div class="card" style="padding:24px;">
+      <div style="font-size:15px;font-weight:700;color:#f1f5f9;margin-bottom:4px;">حسابي</div>
+      <p style="font-size:12px;color:#6b7280;margin-bottom:16px;">أرسل رسالة لـ <a href="https://t.me/userinfobot" target="_blank" style="color:#c044f0;">@userinfobot</a> للحصول على Chat ID</p>
+      <input type="text" class="inp" placeholder="مثال: 123456789" style="margin-bottom:12px;"/>
+      <button class="btn btn-p btn-sm" onclick="toast('✅ تم ربط الحساب! تم إرسال رسالة ترحيب 📱','s')">🔗 ربط الحساب</button>
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid #1f2937;">
+        <div style="font-size:12px;font-weight:600;color:#9ca3af;margin-bottom:8px;">الإشعارات التلقائية:</div>
+        ${[
+          'الموافقة على كل التصاميم → إشعار للفريق',
+          'تحديد موعد التصوير → رسالة عربية للجميع',
+          'رفض تصميم → إشعار للمصمم',
+          'إرسال سكريبتات → إشعار للعميل',
+        ].map(n=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:#6b7280;">
+          <div style="width:5px;height:5px;border-radius:50%;background:#c044f0;flex-shrink:0;"></div>${n}
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══ NOTIFICATIONS ═══
+function pgNotifs(){
+  const nn=[
+    {i:'🎨',t:'تصاميم بانتظار المراجعة',m:"Hero Banner و Product Cards مُرسلة لـ 'Nike Summer Campaign'",when:'منذ ساعتين',unread:true},
+    {i:'✅',t:'تمت الموافقة على السكريبت',m:"Script 1 — The Run موافق عليه",when:'منذ 5 ساعات',unread:true},
+    {i:'📅',t:'تم تحديد موعد التصوير',m:'Nike Summer Campaign — 2026-04-20 @ Studio A, Dubai',when:'منذ يوم',unread:false},
+    {i:'❌',t:'سكريبت مرفوض',m:"Script 2 مرفوض — أضف المزيد من الطاقة للمشهد",when:'منذ يوم',unread:false},
+    {i:'📎',t:'روابط ملفات مضافة',m:"2 ملفات أضيفت لـ 'Nike Summer Campaign'",when:'منذ يومين',unread:false},
+    {i:'✍️',t:'سكريبتات مُرسلة',m:"جميع سكريبتات 'Apple Vision Pro Launch' مُرسلة",when:'منذ 3 أيام',unread:false},
+  ];
+  return`<div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+      <h1 style="font-size:22px;font-weight:700;color:#f1f5f9;">الإشعارات</h1>
+      <button class="btn btn-s btn-sm" onclick="toast('تم تحديد الكل كمقروء','i')">تحديد الكل كمقروء</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${nn.map(n=>`<div class="card" style="padding:16px 18px;display:flex;align-items:flex-start;gap:14px;${n.unread?'border-color:rgba(192,68,240,.3);background:#1a1225;':''}">
+        <span style="font-size:20px;flex-shrink:0;">${n.i}</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:${n.unread?'600':'500'};color:${n.unread?'#f1f5f9':'#9ca3af'};">${n.t}</div>
+          <div style="font-size:12px;color:#6b7280;margin-top:2px;">${n.m}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+          <div style="font-size:11px;color:#4b5563;">${n.when}</div>
+          ${n.unread?`<div style="width:8px;height:8px;border-radius:50%;background:#c044f0;"></div>`:''}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+</script>
+</body>
+</html>
